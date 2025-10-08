@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BusyBee Conversion Academy | Trainee Application</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #FFF8E7 0%, #FFE5B4 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      max-width: 650px;
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(244, 180, 0, 0.15);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #F4B400 0%, #FFD54F 100%);
+      padding: 40px 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '🐝';
+      position: absolute;
+      font-size: 120px;
+      opacity: 0.1;
+      top: -20px;
+      right: -20px;
+      transform: rotate(-15deg);
+    }
+
+    .header h1 {
+      color: #1a1a1a;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .header p {
+      color: #4a4a4a;
+      font-size: 14px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .form-content {
+      padding: 40px 30px;
+    }
+
+    .intro-text {
+      background: #FFF8E7;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      border-left: 4px solid #F4B400;
+    }
+
+    .intro-text p {
+      font-size: 14px;
+      color: #4a4a4a;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #2c2c2c;
+      font-size: 14px;
+    }
+
+    .required::after {
+      content: '*';
+      color: #F4B400;
+      margin-left: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e8e8e8;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: #fafafa;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: #F4B400;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(244, 180, 0, 0.1);
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23666' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: #fafafa;
+      border-radius: 12px;
+      border: 2px solid #e8e8e8;
+      transition: all 0.3s ease;
+    }
+
+    .checkbox-group:has(input:checked) {
+      border-color: #F4B400;
+      background: #FFF8E7;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin: 2px 0 0 0;
+      cursor: pointer;
+      accent-color: #F4B400;
+    }
+
+    .checkbox-group label {
+      margin: 0;
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+      color: #4a4a4a;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #F4B400 0%, #FFD54F 100%);
+      color: #1a1a1a;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(244, 180, 0, 0.3);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(244, 180, 0, 0.4);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    #status {
+      text-align: center;
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      display: none;
+    }
+
+    #status.loading {
+      background: #E3F2FD;
+      color: #1565C0;
+      display: block;
+    }
+
+    #status.success {
+      background: #E8F5E9;
+      color: #2E7D32;
+      display: block;
+    }
+
+    #status.error {
+      background: #FFEBEE;
+      color: #C62828;
+      display: block;
+    }
+
+    .input-hint {
+      font-size: 12px;
+      color: #666;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    @media (max-width: 640px) {
+      .header h1 {
+        font-size: 24px;
+      }
+      
+      .form-content {
+        padding: 30px 20px;
+      }
+
+      .header {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🐝 BusyBee Conversion Academy</h1>
+      <p>Trainee Application Form</p>
+    </div>
+
+    <div class="form-content">
+      <div class="intro-text">
+        <p>Welcome to BusyBee Conversion Academy! We're excited that you're interested in joining our training program. Please fill out the form below with accurate information.</p>
+      </div>
+
+      <form id="applicationForm">
+        <div class="form-group">
+          <label for="name" class="required">Full Name</label>
+          <input type="text" name="name" id="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="required">Email Address</label>
+          <input type="email" name="email" id="email" placeholder="your.email@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone" class="required">Phone / WhatsApp Number</label>
+          <input type="text" name="phone" id="phone" placeholder="+63 912 345 6789" required>
+          <div class="input-hint">Include country code for international numbers</div>
+        </div>
+
+        <div class="form-group">
+          <label for="facebook">Facebook Profile Link</label>
+          <input type="url" name="facebook" id="facebook" placeholder="https://facebook.com/yourprofile">
+          <div class="input-hint">Optional - helps us connect with you</div>
+        </div>
+
+        <div class="form-group">
+          <label for="location" class="required">Location (City, Country)</label>
+          <input type="text" name="location" id="location" placeholder="e.g., Manila, Philippines" required>
+        </div>
+
+        <div class="form-group">
+          <label for="source" class="required">How did you hear about BusyBee?</label>
+          <select name="source" id="source" required>
+            <option value="">Select an option...</option>
+            <option value="Facebook">Facebook</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Referral">Referral from a friend</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Google Search">Google Search</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="schedule" class="required">Preferred Training Schedule</label>
+          <select name="schedule" id="schedule" required>
+            <option value="">Select your preferred time...</option>
+            <option value="Morning">Morning (8:00 AM - 12:00 PM)</option>
+            <option value="Afternoon">Afternoon (1:00 PM - 5:00 PM)</option>
+            <option value="Evening">Evening (6:00 PM - 10:00 PM)</option>
+            <option value="Flexible">Flexible / Any time</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <div class="checkbox-group">
+            <input type="checkbox" name="confirm" id="confirm" required>
+            <label for="confirm">I confirm that all the information provided above is accurate and complete. I understand that providing false information may result in disqualification from the program.</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Submit Application</button>
+      </form>
+      
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbyotvo-HtnplYLOXNwGFKi7_7ZK3n8DVjIypp0D4XCOu2QUac15QCg0gEnYZMtSwkc/exec";
+    const form = document.getElementById('applicationForm');
+    const statusDiv = document.getElementById('status');
+    const submitBtn = form.querySelector('.btn-submit');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      
+      // Disable submit button
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+      
+      // Show loading status
+      statusDiv.className = 'loading';
+      statusDiv.textContent = '⏳ Submitting your application...';
+      
+      const formData = new FormData(form);
+
+      fetch(scriptURL, { 
+        method: 'POST', 
+        body: formData 
+      })
+      .then(res => res.text())
+      .then(text => {
+        if (text.includes("Success") || text.includes("success")) {
+          statusDiv.className = 'success';
+          statusDiv.textContent = '✅ Application submitted successfully! We\'ll contact you soon.';
+          form.reset();
+          
+          // Auto-hide success message after 5 seconds
+          setTimeout(() => {
+            statusDiv.style.display = 'none';
+          }, 5000);
+        } else {
+          statusDiv.className = 'error';
+          statusDiv.textContent = '❌ Something went wrong. Please try again or contact support.';
+        }
+      })
+      .catch(err => {
+        statusDiv.className = 'error';
+        statusDiv.textContent = '❌ Error submitting form. Please check your connection and try again.';
+        console.error('Submission error:', err);
+      })
+      .finally(() => {
+        // Re-enable submit button
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Application';
+      });
+    });
+  </script>
+</body>
+</html>
